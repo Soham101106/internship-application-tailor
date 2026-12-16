@@ -1,24 +1,31 @@
+
 from google import genai
-from google.genai import errors
-# Import the API key and the modelto be used
+from google.genai import errors, types
+
+# Import API key and model
 from src.utils.config import (
     GEMINI_API_KEY,
     GEMINI_MODEL
 )
-# get the API key
+
+# Initialize Gemini client
 client = genai.Client(
     api_key=GEMINI_API_KEY
 )
 
+# A new parameter temperature is added to the function - If we dont specify temperature = 0.0 it takes 0.0 as default 
+def generate_response(prompt, temperature=0.0):
 
-def generate_response(prompt):
- # content gives the prompt to the model and response stores the generated response
     try:
         response = client.models.generate_content(
             model=GEMINI_MODEL,
-            contents=prompt
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                temperature=temperature
+            )
         )
-# now we return the entire object instead of response.text which returned only the response
+
+        # Return the complete response object
         return response
 
     except errors.ServerError as e:

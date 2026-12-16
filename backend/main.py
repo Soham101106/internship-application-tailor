@@ -1,26 +1,48 @@
+
 from src.generation.llm import generate_response
+from src.utils.token_tracker import track_token_usage
+
+
+prompt = """
+You are a career advisor.
+
+Explain why building Machine Learning projects
+is important for securing an internship.
+
+Suggest practical ways students can demonstrate
+their technical abilities to recruiters.
+
+Keep your answer under 100 words.
+"""
+
 
 def main():
 
-    prompt = """
-    You are an AI career assistant.
+    print("\n========== TEMPERATURE 0 ==========\n")
 
-    Explain how Machine Learning projects
-    can help a student secure an internship.
+    response_low = generate_response(
+        prompt,
+        temperature=0.0
+    )
 
-    Keep your answer under 100 words.
-    """
+    if response_low is not None:
+        print(response_low.text)
+        track_token_usage(response_low)
 
-    print("Connecting to Gemini...\n")
+    print("\n========== TEMPERATURE 0.8 ==========\n")
 
-    response = generate_response(prompt)
-# return none indicates no valid respose was obtained
-    if response is None:
-        return
+    response_high = generate_response(
+        prompt,
+        temperature=0.8
+    )
 
-    print("Gemini Response:\n")
-    print(response)
+    if response_high is not None:
+        print(response_high.text)
+        track_token_usage(response_high)
 
 
 if __name__ == "__main__":
     main()
+
+
+# return none indicates no valid respose was obtained
